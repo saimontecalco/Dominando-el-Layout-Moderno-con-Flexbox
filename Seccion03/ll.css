@@ -1,0 +1,182 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #f5f3ff;
+  --color-surface: #ffffff;
+  --color-primary: #7c3aed;
+  --color-primary-light: #ede9fe;
+  --color-text: #1e1b2e;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --navbar-height: 68px;
+  --radius-card: 16px;
+  --shadow-card: 0 4px 24px rgba(124, 58, 237, 0.08);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* =============================================
+   TAREA 1: NAVBAR
+   Flexbox: justify-content: space-between
+   coloca el logo a la izquierda y los links
+   a la derecha, con align-items: center para
+   alinearlos verticalmente.
+   ============================================= */
+.navbar {
+  display: flex;                        /* Activa el contexto Flexbox */
+  justify-content: space-between;       /* Logo a la izq, links a la der */
+  align-items: center;                  /* Centrado vertical */
+  height: var(--navbar-height);
+  padding: 0 40px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.06);
+}
+
+/* Logo */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.navbar__logo-icon {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: -1px;
+}
+
+.navbar__logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: var(--color-text);
+}
+
+/* Links de navegación */
+.navbar__links {
+  display: flex;          /* Flexbox para los enlaces en fila */
+  align-items: center;
+  gap: 32px;              /* gap en lugar de margin para separación uniforme */
+}
+
+.navbar__links a {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.navbar__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width 0.2s ease;
+}
+
+.navbar__links a:hover {
+  color: var(--color-primary);
+}
+
+.navbar__links a:hover::after {
+  width: 100%;
+}
+
+/* =============================================
+   TAREA 2: GALERÍA DE TARJETAS
+   Flexbox: flex-wrap: wrap permite que las
+   tarjetas bajen a la siguiente línea.
+   justify-content + align-items centran el
+   conjunto de tarjetas en la sección.
+   ============================================= */
+.gallery {
+  display: flex;              /* Activa el contexto Flexbox */
+  flex-wrap: wrap;            /* Permite que las cards bajen de línea */
+  justify-content: center;   /* Centra horizontalmente */
+  align-items: flex-start;   /* Alinea verticalmente desde arriba */
+  gap: 24px;                 /* Separación uniforme entre tarjetas */
+  padding: 40px;
+  min-height: calc(100vh - var(--navbar-height));
+}
+
+/* =============================================
+   TARJETAS (CARDS)
+   Cada card usa Flexbox internamente con
+   flex-direction: column para apilar sus
+   contenidos verticalmente.
+   ============================================= */
+.card {
+  display: flex;
+  flex-direction: column;    /* Apila imagen, título y texto verticalmente */
+  align-items: center;       /* Centra el contenido dentro de la card */
+  width: 280px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  padding: 28px 24px 24px;
+  gap: 12px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.14);
+}
+
+.card__img {
+  width: 72px;
+  height: 72px;
+}
+
+.card__img svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.card__text {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  text-align: center;
+  line-height: 1.5;
+}

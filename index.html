@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href=".css" />
+  <style>
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f0f2f5;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+
+    /* =============================================
+       TAREA 1: NAVBAR
+       - display: flex activa el contexto Flexbox
+       - justify-content: space-between separa logo
+         (izquierda) de los enlaces (derecha)
+       - align-items: center centra verticalmente
+       ============================================= */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      padding: 0 40px;
+      background-color: #ffffff;
+      border-bottom: 2px solid #dde3ea;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .navbar__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar__logo-icon {
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: #ffffff;
+      background-color: #2c3e50;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .navbar__logo-text {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: #2c3e50;
+    }
+
+    .navbar__links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .navbar__links a {
+      font-size: 0.95rem;
+      color: #4a5568;
+      text-decoration: none;
+    }
+
+    .navbar__links a:hover {
+      text-decoration: underline;
+      color: #2c3e50;
+    }
+
+    /* =============================================
+       TAREA 2: GALERÍA DE TARJETAS
+       - display: flex activa Flexbox
+       - flex-wrap: wrap permite que las cards
+         bajen a la siguiente línea
+       - justify-content: center centra horizontal
+       - align-items: center centra vertical
+       ============================================= */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 40px;
+      min-height: calc(100vh - 68px);
+    }
+
+    /* =============================================
+       TARJETAS
+       Cada card usa flex-direction: column para
+       apilar imagen, título y texto verticalmente
+       ============================================= */
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 260px;
+      background-color: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #dde3ea;
+      padding: 28px 20px 22px;
+      gap: 10px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .card__img {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+
+    .card__img svg {
+      width: 80px;
+      height: 80px;
+      display: block;
+    }
+
+    .card__title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      text-align: center;
+    }
+
+    .card__text {
+      font-size: 0.875rem;
+      color: #718096;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TAREA 1: NAVBAR — justify-content: space-between -->
+  <header class="navbar">
+    <div class="navbar__logo">
+      <span class="navbar__logo-icon">UX</span>
+      <span class="navbar__logo-text">DASHBOARD</span>
+    </div>
+    <nav class="navbar__links">
+      <a href="#">Inicio</a>
+      <a href="#">Perfil</a>
+      <a href="#">Proyectos</a>
+      <a href="#">Configuración</a>
+    </nav>
+  </header>
+
+  <!-- TAREA 2: GALERÍA — flex-wrap: wrap + justify/align center -->
+  <main class="gallery">
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <rect x="10" y="18" width="44" height="30" rx="4" fill="#b0bcc8"/>
+          <path d="M10 38l12-10 8 8 10-12 14 14" stroke="#718096" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="27" r="4" fill="#718096"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Proyecto A</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipisicing.</p>
+    </div>
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <circle cx="32" cy="24" r="10" fill="#b0bcc8"/>
+          <path d="M12 54c0-12 40-12 40 0" fill="#9aabb8"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Perfil de Usuario 1</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscir.</p>
+    </div>
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <circle cx="32" cy="32" r="14" fill="#b0bcc8" opacity=".5"/>
+          <path d="M32 18v4M32 42v4M18 32h4M42 32h4M22.9 22.9l2.8 2.8M38.3 38.3l2.8 2.8M22.9 41.1l2.8-2.8M38.3 25.7l2.8-2.8" stroke="#718096" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#718096"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Configuración de Sistema</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipisicing.</p>
+    </div>
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <rect x="10" y="18" width="44" height="30" rx="4" fill="#b0bcc8"/>
+          <path d="M10 38l12-10 8 8 10-12 14 14" stroke="#718096" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="27" r="4" fill="#718096"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Análisis de Datos</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+    </div>
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <rect x="10" y="18" width="44" height="30" rx="4" fill="#b0bcc8"/>
+          <path d="M10 38l12-10 8 8 10-12 14 14" stroke="#718096" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="27" r="4" fill="#718096"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Colaboraciones 2024</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+    </div>
+
+    <div class="card">
+      <div class="card__img">
+        <svg width="80" height="80" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <rect width="64" height="64" rx="12" fill="#dde3ea"/>
+          <rect x="10" y="18" width="44" height="30" rx="4" fill="#b0bcc8"/>
+          <path d="M10 38l12-10 8 8 10-12 14 14" stroke="#718096" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="27" r="4" fill="#718096"/>
+        </svg>
+      </div>
+      <h3 class="card__title">Tareas Recientes</h3>
+      <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
+    </div>
+
+  </main>
+
+</body>
+</html>
